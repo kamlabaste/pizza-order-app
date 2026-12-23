@@ -23,6 +23,8 @@ function App() {
   function suppCommande(id) {
     const nouvListe = [];
 
+    // Créer une nouvelle liste sans ajouter la ligne dont 
+    // le bouton supprimer a été cliqué 
     for (let i = 0; i < commandesListe.length; i++) {
       if (commandesListe[i].id !== id) {
         nouvListe.push(commandesListe[i]);
