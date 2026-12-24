@@ -110,12 +110,29 @@ header {
 
 .pizza button {
     margin: 10px;
+    padding: 10px 24px;
+    font-size: 18px;
+}
+
+/* Boutons Commander et Supprimer */
+.pizza button,
+.commandes button {
+    background-color: var(--button-background);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.pizza button:hover,
+.commandes button:hover {
+    background-color: var(--button-hover);
 }
 
 /* CSS pour Commandes.jsx */
 .commandes {
     text-align: center;
-    background-color: lightgreen;
+    background-color: var(--orders-background);
     padding: 0 10%;
 }
 
@@ -133,14 +150,15 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border: 1px solid black;
+    border: 1px solid var(--border-color);
+    background-color: var(--orders-row);
     border-top: none;
     font-size: 20px;
     padding: 5px 5px;
 }
 
 .commandes li:first-child {
-    border-top: 1px solid black;
+    border-top: 1px solid var(--border-color);
 }
 
 .commandes button {
