@@ -114,6 +114,12 @@ header {
     font-size: 18px;
 }
 
+.error-message {
+    color: darkred;
+    font-weight: bold;
+    margin: 10px 0 0;
+}
+
 /* Boutons Commander et Supprimer */
 .pizza button,
 .commandes button {
