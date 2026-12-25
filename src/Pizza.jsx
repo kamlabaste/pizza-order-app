@@ -5,6 +5,7 @@ function Pizza({ ajoutCommande }) {
     const [legume, setLegume] = useState([]);
     const [format, setFormat] = useState("");
     const [genID, setGenID] = useState(1); // compteur pour générer les id en commençant par 1
+    const [errMess, setErrMess] = useState("");
 
     function ajoutLegume(nomLegume) {
         const nouvListe = [];
@@ -35,8 +36,9 @@ function Pizza({ ajoutCommande }) {
     function commander() {
         const garnListe = [];
 
-        // Si rien sélectionné, on ajoute pas de commande dans la liste
-        if (format === "" && viande === "" && legume.length === 0) {
+        // One format and a meat must be checked before ordering
+        if (format === "" || viande === "") {
+            setErrMess("Veuillez choisir au moins un format et une viande");
             return;
         }
 
@@ -63,6 +65,7 @@ function Pizza({ ajoutCommande }) {
         setViande("");
         setLegume([]);
         setFormat("");
+        setErrMess("");
 
     }
 
@@ -155,6 +158,9 @@ function Pizza({ ajoutCommande }) {
             </table>
 
             <button onClick={commander} >Commander</button>
+
+            {errMess != "" && <p>{errMess}</p>}
+
         </section>
     );
 }
