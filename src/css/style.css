@@ -7,7 +7,10 @@
     /* Header */
     --header-background: firebrick;
     --header-text: papayawhip;
-    --header-border: khaki;
+    --header-shade: darkred;
+    --flag-green: forestgreen;
+    --flag-white: white;
+    --flag-red: crimson;
 
     /* Menu */
     --menu-background: darkgreen;
@@ -42,9 +45,9 @@ header h1::before,
 header h1::after {
     content: "";
     display: inline-block;
-    width: 50px;
-    height: 50px;
-    margin: 0 25px;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 0.75em;
     vertical-align: middle;
     background: url("../images/pizza-header.svg") center / contain no-repeat;
 }
@@ -56,14 +59,23 @@ header h1::before {
 
 header {
     text-align: center;
-    font-family: Arial;
-    background-color: var(--header-background);
+    font-family: "Playfair Display", Georgia, serif;
+    background: linear-gradient(to bottom,
+            var(--header-background),
+            var(--header-shade));
     color: var(--header-text);
-    border-bottom: 6px solid var(--header-border);
+    /* border as italian flag */
+    border-bottom: 6px solid;
+    border-image: linear-gradient(to right,
+            var(--flag-green) 35%,
+            var(--flag-white) 35% 68%,
+            var(--flag-red) 68%) 1;
 }
 
 header h1 {
     margin: 1.5vh 0;
+    font-size: clamp(1.5rem, 7vh, 2rem);
+    letter-spacing: 0.25em;
 }
 
 /* CSS pour ListePrix.jsx */
@@ -79,7 +91,7 @@ header h1 {
     background-image: url("../images/pizza-half.svg");
     background-repeat: no-repeat;
     background-position: bottom;
-    background-size: 50% auto;
+    background-size: 85% auto;
 }
 
 .menu h2 {
@@ -143,7 +155,8 @@ header h1 {
 .pizza button {
     margin: 1vh;
     padding: 1vh 24px;
-    font-size: clamp(0.9rem, 2.2vh, 1.25rem);;
+    font-size: clamp(0.9rem, 2.2vh, 1.25rem);
+    ;
 }
 
 .error-zone {
@@ -230,17 +243,17 @@ header h1 {
 }
 
 .stone-oven {
-    margin-top: 1vh;
+    margin-top: 4vh;
     font-size: 14pt
 }
 
 .stone-oven img {
-    height: 14vh;
+    height: 24vh;
     opacity: 0.6;
 }
 
 .stone-oven p {
-    margin: 1vh 0;
+    margin: 0;
 }
 
 /* CSS pour App.jsx et CSS pour la 
@@ -280,7 +293,10 @@ header {
         height: auto;
     }
 
-    header, .menu, .pizza, .commandes {
+    header,
+    .menu,
+    .pizza,
+    .commandes {
         grid-column: 1;
         grid-row: auto;
     }
