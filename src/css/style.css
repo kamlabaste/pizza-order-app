@@ -62,6 +62,10 @@ header {
     border-bottom: 6px solid var(--header-border);
 }
 
+header h1 {
+    margin: 1.5vh 0;
+}
+
 /* CSS pour ListePrix.jsx */
 .menu {
     text-align: center;
@@ -70,7 +74,8 @@ header {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    font-size: 25px;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    padding-bottom: 28%;
     background-image: url("../images/pizza-half.svg");
     background-repeat: no-repeat;
     background-position: bottom;
@@ -79,6 +84,10 @@ header {
 
 .menu h2 {
     color: var(--menu-title);
+}
+
+.menu p {
+    margin: 1.5vh 0;
 }
 
 /* CSS pour Pizza.jsx */
@@ -92,6 +101,7 @@ header {
 
 .pizza h2 {
     color: var(--pizza-title);
+    margin: 1.5vh 0;
 }
 
 .pizza input {
@@ -106,22 +116,22 @@ header {
 }
 
 .garniture {
-    font-size: 20px;
+    font-size: clamp(0.9rem, 2.2vh, 1.25rem);
 }
 
 .garniture input {
-    margin: 10px 30px;
+    margin: 0.7vh 30px;
 }
 
 .format {
-    width: 50%;
+    width: 14rem;
     text-align: left;
     border-collapse: collapse;
 }
 
 .format td {
     border: 1px solid var(--border-color);
-    padding: 12px;
+    padding: 0.8vh 12px;
     font-size: 20px;
 }
 
@@ -131,9 +141,9 @@ header {
 }
 
 .pizza button {
-    margin: 10px;
-    padding: 10px 24px;
-    font-size: 18px;
+    margin: 1vh;
+    padding: 1vh 24px;
+    font-size: clamp(0.9rem, 2.2vh, 1.25rem);;
 }
 
 .error-zone {
@@ -181,15 +191,20 @@ header {
     text-align: center;
     background-color: var(--orders-background);
     padding: 0 10%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .commandes h2 {
     color: var(--orders-title);
+    margin: 1.5vh 0;
 }
 
 .commandes ul {
     margin: 0 5px;
     padding: 0;
+    overflow-y: auto;
 }
 
 .commandes li {
@@ -215,13 +230,17 @@ header {
 }
 
 .stone-oven {
-    margin-top: 40px;
+    margin-top: 1vh;
     font-size: 14pt
 }
 
 .stone-oven img {
-    height: 200px;
+    height: 14vh;
     opacity: 0.6;
+}
+
+.stone-oven p {
+    margin: 1vh 0;
 }
 
 /* CSS pour App.jsx et CSS pour la 
@@ -229,7 +248,7 @@ header {
 .conteneur {
     display: grid;
     grid-template-columns: 35% 65%;
-    grid-template-rows: auto 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
     height: 100vh;
 }
 
@@ -251,4 +270,18 @@ header {
 .commandes {
     grid-column: 2 / 3;
     grid-row: 3 / 4;
+}
+
+/* For small screens : page in one column */
+@media (max-width: 768px) {
+    .conteneur {
+        grid-template-columns: 100%;
+        grid-template-rows: auto;
+        height: auto;
+    }
+
+    header, .menu, .pizza, .commandes {
+        grid-column: 1;
+        grid-row: auto;
+    }
 }
