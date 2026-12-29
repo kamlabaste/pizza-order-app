@@ -159,8 +159,9 @@ function Pizza({ ajoutCommande }) {
 
             <button onClick={commander} >Commander</button>
 
-            {errMess != "" && <p className="error-message">{errMess}</p>}
-
+            <div className="error-zone">
+                {errMess != "" && <p className="error-message">{errMess}</p>}
+            </div>
         </section>
     );
 }

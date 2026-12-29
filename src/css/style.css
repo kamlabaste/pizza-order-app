@@ -36,6 +36,24 @@ body {
 }
 
 /* CSS pour Entete.jsx */
+
+/* Pizza svg around header */
+header h1::before,
+header h1::after {
+    content: "";
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    margin: 0 25px;
+    vertical-align: middle;
+    background: url("../images/pizza-header.svg") center / contain no-repeat;
+}
+
+/* Left slice in mirror */
+header h1::before {
+    transform: scaleX(-1);
+}
+
 header {
     text-align: center;
     font-family: Arial;
@@ -56,7 +74,7 @@ header {
     background-image: url("../images/pizza-half.svg");
     background-repeat: no-repeat;
     background-position: bottom;
-    background-size: 80% auto;
+    background-size: 50% auto;
 }
 
 .menu h2 {
@@ -118,10 +136,29 @@ header {
     font-size: 18px;
 }
 
+.error-zone {
+    min-height: 1.8em;
+    margin-bottom: 10px;
+}
+
+.error-message::before {
+    content: "";
+    background: url("../images/warning-sign.svg") center / contain no-repeat;
+    /* Size the svg image */
+    width: 1.8em;
+    height: 1.8em;
+    flex-shrink: 0;
+}
+
 .error-message {
-    color: darkred;
+    margin: 0;
+    color: darkblue;
     font-weight: bold;
-    margin: 10px 0 0;
+    font-size: 12pt;
+    gap: 2px;
+    /* Size the svg image */
+    display: flex;
+    align-items: center;
 }
 
 /* Boutons Commander et Supprimer */
@@ -175,6 +212,16 @@ header {
     margin: 5px 5px;
     padding: 5px 5px;
     font-size: 0.8em;
+}
+
+.stone-oven {
+    margin-top: 40px;
+    font-size: 14pt
+}
+
+.stone-oven img {
+    height: 200px;
+    opacity: 0.6;
 }
 
 /* CSS pour App.jsx et CSS pour la 

@@ -1,3 +1,10 @@
+# Pizza order app
+
+## Credits
+
+- Icons :
+  - "Duotone Warning Square SVG Vector" by [swmansion](https://www.svgrepo.com/author/swmansion/), under license [CC Attribution](https://www.svgrepo.com/page/licensing/#CC%20Attribution).
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
