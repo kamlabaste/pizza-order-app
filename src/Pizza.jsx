@@ -8,10 +8,24 @@ function Pizza({ ajoutCommande }) {
     const [genID, setGenID] = useState(1); // compteur pour générer les id en commençant par 1
     const [errMess, setErrMess] = useState("");
 
+    const meatList = [
+        { id: 1, name: "Pepeperoni" },
+        { id: 2, name: "Chicken" },
+        { id: 3, name: "Beef" },
+        { id: 4, name: "Shrimp" }
+    ];
+
+    const vegeList = [
+        { id: 1, name: "Pepeperoni" },
+        { id: 1, name: "Chicken" },
+        { id: 1, name: "Beef" },
+        { id: 1, name: "Shrimp" }
+    ];
+
     const formatList = [
-        { id: 1, name: "Small", size: "30%" },
-        { id: 2, name: "Medium", size: "50%" },
-        { id: 3, name: "Large", size: "70%" }
+        { id: 1, name: "Small", size: "35%" },
+        { id: 2, name: "Medium", size: "55%" },
+        { id: 3, name: "Large", size: "75%" }
     ];
 
     function ajoutLegume(nomLegume) {
@@ -43,9 +57,9 @@ function Pizza({ ajoutCommande }) {
     function commander() {
         const garnListe = [];
 
-        // One format must be checked before ordering
-        if (format === "") {
-            setErrMess("Veuillez choisir un format.");
+        // One format and one meat or vegetable must be checked before ordering
+        if (format === "" || (viande === "" && legume.length <= 0)) {
+            setErrMess("Veuillez choisir un format et au moins une garniture.");
             return;
         }
 
