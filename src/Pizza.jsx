@@ -1,4 +1,5 @@
 import { useState } from "react";
+import pizzaSlice from "./images/pizza-header.svg";
 
 function Pizza({ ajoutCommande }) {
     const [viande, setViande] = useState("");
@@ -6,6 +7,12 @@ function Pizza({ ajoutCommande }) {
     const [format, setFormat] = useState("");
     const [genID, setGenID] = useState(1); // compteur pour générer les id en commençant par 1
     const [errMess, setErrMess] = useState("");
+
+    const formatList = [
+        { id: 1, name: "Small", size: "30%" },
+        { id: 2, name: "Medium", size: "50%" },
+        { id: 3, name: "Large", size: "70%" }
+    ];
 
     function ajoutLegume(nomLegume) {
         const nouvListe = [];
@@ -74,6 +81,7 @@ function Pizza({ ajoutCommande }) {
             <h2>Garniture</h2>
 
             <div className="garniture">
+                {/* ------------------------- MEATS SECTION ------------------------- */}
                 <div className="viandes">
                     {/* Un seule choix de garniture de viande  */}
                     <label htmlFor="pepperoni">
@@ -97,7 +105,7 @@ function Pizza({ ajoutCommande }) {
                         Crevette
                     </label>
                 </div>
-
+                {/* ------------------------- VEGETABLES SECTION ------------------------- */}
                 <div className="legumes">
                     {/* Plusieurs choix de garniture légumes */}
                     <label htmlFor="oignon">
@@ -123,45 +131,27 @@ function Pizza({ ajoutCommande }) {
                 </div>
             </div>
 
+            {/* ------------------------- FORMAT SECTION ------------------------- */}
             <h2>Format</h2>
-
-            <table className="format">
-                <tbody>
-                    <tr>
-                        <td>
-                            <input type="radio" id="petite" name="format" value="petite"
-                                checked={format === "Petite"} onChange={() => setFormat("Petite")} />
-                        </td>
-                        <td>
-                            <label htmlFor="petite">Petite</label>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="radio" id="moyenne" name="format" value="moyenne"
-                                checked={format === "Moyenne"} onChange={() => setFormat("Moyenne")} />
-                        </td>
-                        <td>
-                            <label htmlFor="moyenne">Moyenne</label>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <input type="radio" id="grande" name="format" value="grande"
-                                checked={format === "Grande"} onChange={() => setFormat("Grande")} />
-                        </td>
-                        <td>
-                            <label htmlFor="grande">Grande</label>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            {/* Display format selection */}
+            <div className="format">
+                {formatList.map((x) => (
+                    <label key={x.id}>
+                        <input type="radio" name="format" checked={format === x.name}
+                            onChange={() => setFormat(x.name)} />
+                        <img src={pizzaSlice} alt="" style={{ height: x.size }} />
+                        {x.name}
+                    </label>
+                ))}
+            </div>
 
             <button onClick={commander} >Commander</button>
 
+            {/* Display an error message when no format selected */}
             <div className="error-zone">
                 {errMess != "" && <p className="error-message">{errMess}</p>}
             </div>
+
         </section>
     );
 }
