@@ -118,14 +118,16 @@ header h1 {
 .menu p {
     margin: 1.5vh 0;
     display: flex;
-    align-items: baseline;      /* align dots at the bottom of the text */
+    align-items: baseline;
+    /* align dots at the bottom of the text */
     gap: 0.4em;
 }
 
 /* Dots between the item and the price */
 .dots {
     border-bottom: 2px dotted;
-    flex: 1;                    /* dots take the free space */
+    flex: 1;
+    /* dots take the free space */
     opacity: 0.5;
 }
 
@@ -168,27 +170,52 @@ header h1 {
 }
 
 .format {
-    width: 14rem;
-    text-align: left;
-    border-collapse: collapse;
+    /* The 3 <label> side by side */
+    display: flex;
 }
 
-.format td {
-    border: 1px solid var(--border-color);
-    padding: 0.8vh 12px;
-    font-size: 20px;
+.format label {
+    /* <img> on top, format name below */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: min(6.5rem, 27vw);
+    height: clamp(5.5rem, 14vh, 7rem);
+    padding: 0.5rem;
+    border: 2px solid burlywood;
+    border-radius: 10px;
+    background-color: floralwhite;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.format td:first-child {
-    width: 60px;
-    text-align: center;
+.format input {
+    position: absolute;
+    opacity: 0;
+}
+
+.format label:has(input:checked),
+.format label:has(input:focus-visible) {
+    border-color: var(--border-color);
+    color: var( --pizza-checked-input);
+    font-weight: bold;
+    box-shadow: 0 4px 15px;
+}
+
+.format label:hover {
+    border-color: var(--border-color);
+    transform: translateY(-5px);
+}
+
+.format img {
+    margin: auto;
 }
 
 .pizza button {
     margin: 1vh;
     padding: 1vh 24px;
     font-size: clamp(0.9rem, 2.2vh, 1.25rem);
-    ;
 }
 
 .error-zone {
@@ -259,7 +286,8 @@ header h1 {
     justify-content: space-between;
     border: 1px solid var(--border-color);
     background-color: var(--orders-row);
-    border-top: none;       /* Avoid double line between <li> */
+    border-top: none;
+    /* Avoid double line between <li> */
     font-size: 20px;
     padding: 5px 5px;
 }
