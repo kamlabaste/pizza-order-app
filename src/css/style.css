@@ -2,7 +2,7 @@
 :root {
     /* Général */
     --page-text: black;
-    --border-color: peru;
+    --border-color: firebrick;
 
     /* Header */
     --header-background: firebrick;
@@ -14,8 +14,11 @@
 
     /* Menu */
     --menu-background: darkgreen;
-    --menu-title: khaki;
-    --menu-text: papayawhip;
+    --menu-title: darkred;
+    --menu-text: black;
+    --menu-shade: #003000;
+    --menu-card: papayawhip;
+    --menu-price: firebrick;
 
     /* Pizza (garniture et format) */
     --pizza-background: papayawhip;
@@ -80,26 +83,55 @@ header h1 {
 
 /* CSS pour ListePrix.jsx */
 .menu {
-    text-align: center;
-    background-color: var(--menu-background);
-    color: var(--menu-text);
+    align-items: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     font-size: clamp(1.1rem, 2vw, 1.6rem);
-    padding-bottom: 28%;
-    background-image: url("../images/pizza-half.svg");
+    padding-bottom: 45%;
+    background-image: url("../images/pizza-half.svg"),
+        linear-gradient(to bottom, var(--menu-background), var(--menu-shade));
     background-repeat: no-repeat;
-    background-position: bottom;
-    background-size: 85% auto;
+    background-position: bottom, center;
+    background-size: 85% auto, cover;
+}
+
+.menu-card {
+    background-color: var(--menu-card);
+    width: min(85%, 24rem);
+    padding: 1.5vh 1.8rem;
+    box-sizing: border-box;
+    border-radius: 10px;
+    outline: 2px solid var(--border-color);
+    outline-offset: -8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
 .menu h2 {
     color: var(--menu-title);
+    margin: 1.5vh 0;
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: 0.1em;
 }
 
 .menu p {
     margin: 1.5vh 0;
+    display: flex;
+    align-items: baseline;      /* align dots at the bottom of the text */
+    gap: 0.4em;
+}
+
+/* Dots between the item and the price */
+.dots {
+    border-bottom: 2px dotted;
+    flex: 1;                    /* dots take the free space */
+    opacity: 0.5;
+}
+
+.price {
+    color: var(--menu-price);
+    font-weight: bold;
 }
 
 /* CSS pour Pizza.jsx */
@@ -227,7 +259,7 @@ header h1 {
     justify-content: space-between;
     border: 1px solid var(--border-color);
     background-color: var(--orders-row);
-    border-top: none;
+    border-top: none;       /* Avoid double line between <li> */
     font-size: 20px;
     padding: 5px 5px;
 }

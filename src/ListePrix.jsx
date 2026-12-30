@@ -1,13 +1,26 @@
 
 function ListePrix() {
+    const priceList = [
+        { id: 1, item: "Small Pizza", price: "$9.00" },
+        { id: 2, item: "Medium Pizza", price: "$12.00" },
+        { id: 3, item: "Large Pizza", price: "$16.00" },
+        { id: 4, item: "Meat Garnish", price: "$4.00" },
+        { id: 5, item: "Vegetables Garnish", price: "$3.00" }
+    ];
     return (
         <section className="menu">
-            <h2>Menu</h2>
-            <p>Petite pizza…8.00$</p>
-            <p>Moyenne pizza…12.00$</p>
-            <p>Grande pizza…15.00$</p>
-            <p>Garniture viande…3.00$</p>
-            <p>Garniture légumes…1.00$</p>
+            <div className="menu-card">
+                <h2>Menu</h2>
+
+                {priceList.map((x) => (
+                    <p key={x.id}>
+                        <span className="item-and-dots">{x.item}</span>
+                        <span className="dots" aria-hidden="true"></span>
+                        <span className="price">{x.price}</span>
+                    </p>
+                )
+                )}
+            </div>
         </section>
     );
 }

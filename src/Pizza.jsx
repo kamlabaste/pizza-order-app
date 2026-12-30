@@ -36,9 +36,9 @@ function Pizza({ ajoutCommande }) {
     function commander() {
         const garnListe = [];
 
-        // One format and a meat must be checked before ordering
-        if (format === "" || viande === "") {
-            setErrMess("Veuillez choisir au moins un format et une viande");
+        // One format must be checked before ordering
+        if (format === "") {
+            setErrMess("Veuillez choisir un format.");
             return;
         }
 

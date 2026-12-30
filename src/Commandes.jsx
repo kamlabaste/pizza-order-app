@@ -1,6 +1,7 @@
 import stoneOven from "./images/stone-oven.svg"
 
 function Commandes({ commandesListe, suppCommande }) {
+
     return (
         <section className="commandes">
             <h2>Commandes</h2>
@@ -11,7 +12,6 @@ function Commandes({ commandesListe, suppCommande }) {
                     <p>The oven's hot ! What can we get you ?</p>
                 </div>
             )}
-
 
             <ul>
                 {commandesListe.map((x) => (
