@@ -24,6 +24,7 @@
     --pizza-background: papayawhip;
     --pizza-title: darkred;
     --pizza-checked-input: firebrick;
+    --pizza-subtitle: #003000;
 
     /* Commandes */
     --orders-background: khaki;
@@ -77,7 +78,7 @@ header {
 
 header h1 {
     margin: 1.5vh 0;
-    font-size: clamp(1.5rem, 7vh, 2rem);
+    font-size: clamp(1.5rem, 7vw, 2rem);
     letter-spacing: 0.25em;
 }
 
@@ -156,24 +157,77 @@ header h1 {
 
 .viandes,
 .legumes {
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
-    text-align: left;
+    gap: 1vh;
 }
 
+/* Meats and vegetables section side by side */
 .garniture {
     font-size: clamp(0.9rem, 2.2vh, 1.25rem);
+    display: flex;
+    gap: min(7rem, 10vw);
 }
 
+.garniture h3 {
+    margin: 0;
+    font-size: 1em;
+    color: var(--pizza-subtitle);
+}
+
+/* Selection toppings disguise as buttons */
+.garniture label {
+    padding: 0.4vh 1.5rem;
+    border: 2px solid burlywood;
+    background-color: floralwhite;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.viandes label {
+    border-radius: 5px;
+}
+
+.legumes label {
+    border-radius: 20px;
+}
+
+/* Hide the radio and checkbox that still work */
 .garniture input {
-    margin: 0.7vh 30px;
+    position: absolute;
+    opacity: 0;
+}
+
+.garniture label:has(input:checked) {
+    border-color: var(--border-color);
+    background-color: var(--button-background);
+    color: var(--button-text);
+}
+
+/* Button under the mouse, or reached with the keyboard */
+.garniture label:hover,
+.garniture label:has(input:focus-visible) {
+    border-color: var(--border-color);
+}
+
+/* Meats buttons move to the left */
+.viandes label:hover,
+.viandes label:active,
+.viandes label:has(input:focus-visible) {
+    transform: translateX(-5px);
+}
+
+/* Vegetables buttons move to the right */
+.legumes label:hover,
+.legumes label:active,
+.legumes label:has(input:focus-visible) {
+    transform: translateX(5px);
 }
 
 .format {
     /* The 3 <label> side by side */
     display: flex;
-    gap: 3rem;
-    
+    gap: min(3rem, 5vw);
 }
 
 .format label {
@@ -197,15 +251,16 @@ header h1 {
     opacity: 0;
 }
 
-.format label:has(input:checked),
-.format label:has(input:focus-visible) {
+.format label:has(input:checked) {
     border-color: var(--border-color);
-    color: var( --pizza-checked-input);
+    color: var(--pizza-checked-input);
     font-weight: bold;
     box-shadow: 0 4px 15px;
 }
 
-.format label:hover {
+.format label:hover,
+.format label:active,
+.format label:has(input:focus-visible) {
     border-color: var(--border-color);
     transform: translateY(-5px);
 }
@@ -215,14 +270,13 @@ header h1 {
 }
 
 .pizza button {
-    margin: 1vh;
+    margin: 2.5vh 0;
     padding: 1vh 24px;
     font-size: clamp(0.9rem, 2.2vh, 1.25rem);
 }
 
 .error-zone {
     min-height: 1.8em;
-    margin-bottom: 10px;
 }
 
 .error-message::before {
@@ -249,7 +303,7 @@ header h1 {
 .pizza button,
 .commandes button {
     background-color: var(--button-background);
-    color: white;
+    color: var(--button-text);
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -305,12 +359,12 @@ header h1 {
 }
 
 .stone-oven {
-    margin-top: 4vh;
+    margin-top: 1vh;
     font-size: 14pt
 }
 
 .stone-oven img {
-    height: 24vh;
+    height: 12vh;
     opacity: 0.6;
 }
 
@@ -361,5 +415,12 @@ header {
     .commandes {
         grid-column: 1;
         grid-row: auto;
+    }
+}
+
+/* Touch screens - device can't hover : button garnish back in place when the finger is lifted */
+@media (hover: none) {
+    .pizza label:hover:not(:active) {
+        transform: none;
     }
 }

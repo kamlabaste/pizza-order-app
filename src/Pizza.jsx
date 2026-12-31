@@ -66,7 +66,7 @@ function Pizza({ ajoutCommande }) {
             setErrMess("Veuillez choisir un format et au moins une garniture.");
             return;
         }
-        
+
         // Add the meat selected
         if (viande !== "") {
             garnListe.push(viande);
@@ -84,7 +84,7 @@ function Pizza({ ajoutCommande }) {
             format: format,
             garnitures: garnListe,
         };
-        
+
         // Add order to 
         ajoutCommande(nouvCommande);
 
@@ -104,6 +104,7 @@ function Pizza({ ajoutCommande }) {
             <div className="garniture">
                 {/* ------------------------- MEAT SECTION ------------------------- */}
                 <div className="viandes">
+                <h3>Choice of Meat :</h3>
                     {/* One choice of meat */}
                     {meatList.map((x) => (
                         <label key={x.id}>
@@ -115,6 +116,7 @@ function Pizza({ ajoutCommande }) {
                 </div>
                 {/* ------------------------- VEGETABLES SECTION ------------------------- */}
                 <div className="legumes">
+                <h3>Choice of Vegetables :</h3>
                     {/* Multiple choice of vegetables */}
                     {vegeList.map((x) => (
                         <label key={x.id}>
