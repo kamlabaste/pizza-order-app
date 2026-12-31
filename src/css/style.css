@@ -172,6 +172,8 @@ header h1 {
 .format {
     /* The 3 <label> side by side */
     display: flex;
+    gap: 3rem;
+    
 }
 
 .format label {
@@ -180,14 +182,14 @@ header h1 {
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
-    width: min(6.5rem, 27vw);
+    width: min(8rem, 27vw);
     height: clamp(5.5rem, 14vh, 7rem);
     padding: 0.5rem;
     border: 2px solid burlywood;
     border-radius: 10px;
     background-color: floralwhite;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.1s;
 }
 
 .format input {
