@@ -359,6 +359,7 @@ header h1 {
 }
 
 .stone-oven {
+    position: relative;
     margin-top: 1vh;
     font-size: 14pt
 }
@@ -370,6 +371,20 @@ header h1 {
 
 .stone-oven p {
     margin: 0;
+}
+
+.oven {
+    height: 12vh;
+    opacity: 0.6;
+}
+
+.fire {
+    position: absolute;
+    top: 3.3vh;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    height: 4.3vh;
 }
 
 /* CSS pour App.jsx et CSS pour la 
