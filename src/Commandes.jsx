@@ -11,10 +11,14 @@ function Commandes({ commandesListe, suppCommande }) {
             <AnimatePresence mode="wait">
                 {commandesListe.length === 0 ? (
                     <motion.div key="oven" className="stone-oven"
-                        exit={{ opacity: 0 }} transition={{ delay: 1.2 }}>
-                        <motion.img className="fire" src={fireAnim} alt=""
-                        initial={{ opacity: 0 }} exit={{ opacity: 1 }} />
-                        <img src={stoneOven} alt="" />
+                        exit={{ opacity: 0 }} transition={{ delay: 1 }}>
+                        <motion.div exit={{ scale: 1.2 }} transition={{ delay: 0.8, duration: 0.4 }} >
+
+                            <motion.img className="fire" src={fireAnim} alt=""
+                                initial={{ opacity: 0 }} exit={{ opacity: 1 }} />
+                            <img className="oven" src={stoneOven} alt="" />
+
+                        </motion.div>
                         <p>The oven's hot ! What can we get you ?</p>
                     </motion.div>
                 ) : (
